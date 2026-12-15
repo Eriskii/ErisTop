@@ -149,15 +149,24 @@ impl NvmlBackend {
                 Self::load_sym(lib, c"nvmlDeviceGetPowerManagementLimit")?;
             let get_temp_thr: unsafe extern "C" fn(*mut c_void, c_int, *mut c_uint) -> c_int =
                 Self::load_sym(lib, c"nvmlDeviceGetTemperatureThreshold")?;
-            let get_util = Self::load_sym(lib, c"nvmlDeviceGetUtilizationRates")?;
-            let get_clock = Self::load_sym(lib, c"nvmlDeviceGetClockInfo")?;
-            let get_pwr = Self::load_sym(lib, c"nvmlDeviceGetPowerUsage")?;
-            let get_pstate = Self::load_sym(lib, c"nvmlDeviceGetPowerState")?;
-            let get_temp = Self::load_sym(lib, c"nvmlDeviceGetTemperature")?;
-            let get_mem = Self::load_sym(lib, c"nvmlDeviceGetMemoryInfo")?;
-            let get_pcie = Self::load_sym(lib, c"nvmlDeviceGetPcieThroughput")?;
-            let get_enc = Self::load_sym(lib, c"nvmlDeviceGetEncoderUtilization")?;
-            let get_dec = Self::load_sym(lib, c"nvmlDeviceGetDecoderUtilization")?;
+            let get_util: unsafe extern "C" fn(*mut c_void, *mut NvmlUtilization) -> c_int =
+                Self::load_sym(lib, c"nvmlDeviceGetUtilizationRates")?;
+            let get_clock: unsafe extern "C" fn(*mut c_void, c_int, *mut c_uint) -> c_int =
+                Self::load_sym(lib, c"nvmlDeviceGetClockInfo")?;
+            let get_pwr: unsafe extern "C" fn(*mut c_void, *mut c_uint) -> c_int =
+                Self::load_sym(lib, c"nvmlDeviceGetPowerUsage")?;
+            let get_pstate: unsafe extern "C" fn(*mut c_void, *mut c_int) -> c_int =
+                Self::load_sym(lib, c"nvmlDeviceGetPowerState")?;
+            let get_temp: unsafe extern "C" fn(*mut c_void, c_int, *mut c_uint) -> c_int =
+                Self::load_sym(lib, c"nvmlDeviceGetTemperature")?;
+            let get_mem: unsafe extern "C" fn(*mut c_void, *mut NvmlMemory) -> c_int =
+                Self::load_sym(lib, c"nvmlDeviceGetMemoryInfo")?;
+            let get_pcie: unsafe extern "C" fn(*mut c_void, c_int, *mut c_uint) -> c_int =
+                Self::load_sym(lib, c"nvmlDeviceGetPcieThroughput")?;
+            let get_enc: unsafe extern "C" fn(*mut c_void, *mut c_uint, *mut c_uint) -> c_int =
+                Self::load_sym(lib, c"nvmlDeviceGetEncoderUtilization")?;
+            let get_dec: unsafe extern "C" fn(*mut c_void, *mut c_uint, *mut c_uint) -> c_int =
+                Self::load_sym(lib, c"nvmlDeviceGetDecoderUtilization")?;
 
             if init_fn() != 0 {
                 libc::dlclose(lib);
